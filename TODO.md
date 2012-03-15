@@ -1,4 +1,6 @@
-# kernel:
+# TODO
+
+##  kernel:
 * XEN
 
 * aufs
@@ -9,7 +11,7 @@
 
 * alsa
 
-# userland
+##  userland:
 * dmcrypt
 
 * openal
