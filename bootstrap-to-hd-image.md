@@ -73,6 +73,12 @@ set $R in config to $IMG_MOUNT
     shm                    /dev/shm      tmpfs     nodev,nosuid        0      0
 
     umount /boot
+
+    #tarballs are mounted into the chroot for convenience, we maybe want them to copy them
+    #for use inside the VM
+    cp -r /src/tarballs /src/tarballs_copy
+    # dont forget to adapt /src/config to point to /src/tarballs_copy
+
     ^D
 
 #outside chroot
