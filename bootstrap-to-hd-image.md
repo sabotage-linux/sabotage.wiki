@@ -97,3 +97,11 @@ set $R in config to $IMG_MOUNT
 [vbox converfromraw manual](http://www.virtualbox.org/manual/ch08.html#idp14316576)
 
 [extlinux manual](http://www.syslinux.org/wiki/index.php/EXTLINUX)
+
+[script by landley which shows how to use cylinders etc](http://landley.net/code/mkhda.sh)
+    <landley> But remember, everything these days is 63/255/cylinders
+    <landley> If it complains, feed it -h 255 -s 63
+    <landley> And then cylinders is $(echo $BYTES/255/63/512 | bc)
+    <landley> (Legacy partition formats FTW.)
+    <landley> Note that 255*63*512 is 8255280 so your file length should be a multiple of that to make the     partitioning software happy.
+    <landley> Most physical disks are on general principles.  (BOW DOWN BEFORE DOS!)
