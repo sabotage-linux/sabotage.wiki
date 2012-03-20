@@ -54,7 +54,9 @@ set $R in config to $IMG_MOUNT
     cd src
     vi config
     . config
-    butch install stage1 nano ...
+    #the installation of stage1 has to happen separately. 
+    #all other packages can be placed in the second invocation
+    butch install stage1 && butch install nano ...
     mv /boot/ /boot-backup
     mkdir /boot
     mount -t ext3 /dev/loop2
