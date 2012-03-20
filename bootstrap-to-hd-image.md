@@ -29,7 +29,7 @@
     I/O size (minimum/optimal): 512 bytes / 512 bytes
     Disk identifier: 0xe065c58f
 
-                                      Device Boot      Start         End      Blocks   Id  System
+    Device Boot      Start         End      Blocks   Id  System
     sabotage_x64.img1   *          63      204863      102400+  83  Linux
     sabotage_x64.img2          204864    16777215     8286176   83  Linux
 
