@@ -95,3 +95,4 @@ set $R in config to $IMG_MOUNT
     VBoxManage convertfromraw $IMG $VDI
 
 [vbox converfromraw manual](http://www.virtualbox.org/manual/ch08.html#idp14316576)
+[extlinux manual](http://www.syslinux.org/wiki/index.php/EXTLINUX)
