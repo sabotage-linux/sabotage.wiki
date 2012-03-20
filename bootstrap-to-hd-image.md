@@ -104,5 +104,6 @@ set $R in config to $IMG_MOUNT
     <landley> If it complains, feed it -h 255 -s 63
     <landley> And then cylinders is $(echo $BYTES/255/63/512 | bc)
     <landley> (Legacy partition formats FTW.)
-    <landley> Note that 255*63*512 is 8255280 so your file length should be a multiple of that to make the     partitioning software happy.
+    <landley> Note that 255*63*512 is 8255280 so your file length should be a multiple of that to make the partitioning software happy.
     <landley> Most physical disks are on general principles.  (BOW DOWN BEFORE DOS!)
+    <landley> And yes, "heads" was an 8 bit value and "sectors" was  a 6 bit value, and then cylinders was 16 bits.
