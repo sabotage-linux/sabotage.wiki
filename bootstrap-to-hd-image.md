@@ -11,6 +11,7 @@
         1
             <start at default sector 63>
         +100M
+        c
         p
         2
             <start at default sector>
