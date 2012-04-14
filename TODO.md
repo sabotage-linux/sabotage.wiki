@@ -20,5 +20,5 @@
 
 * libsdl
 
-* major SSL certificates (they seem to come with firefox on suse) for git etc
-  (otherwise HTTPS connection will be refused)
+* <del>major SSL certificates (they seem to come with firefox on suse) for git etc
+  (otherwise HTTPS connection will be refused) </del> done
