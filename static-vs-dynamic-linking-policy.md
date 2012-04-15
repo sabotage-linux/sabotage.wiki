@@ -7,3 +7,5 @@ however stuff that uses bloated libraries like OpenSSL is linked dynamically for
 this includes curl, git, wget which depend on it. each one of those apps would hold an entire copy of the 1.5 MB bloatlib in its private memory space.
 
 i am uncertain whether i should make an exception for openSSH, which could be considered a crucial part of the system while relying on openssl.
+
+perl and python must be dynamically linked to be remotely useful (interfacing with any C-code)
