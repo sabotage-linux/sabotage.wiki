@@ -1,3 +1,7 @@
+note: there's also a script in utils/write-hd-image.sh that tries to automate this task using a prebuilt directory tree.
+
+here's how to do it manually (this approach mounts the target hd image directly, so everything gets built inside, no need to copy)
+
     export IMG_MOUNT=/tmp/mnt-sabotage
     export IMG=/tmp/sabotage.img
     #vdi image for vbox
