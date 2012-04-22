@@ -22,3 +22,5 @@
 
 * <del>major SSL certificates (they seem to come with firefox on suse) for git etc
   (otherwise HTTPS connection will be refused) </del> done
+
+* usable X11 environment with openbox/lxde
