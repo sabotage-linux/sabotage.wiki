@@ -14,11 +14,11 @@
 ##  userland:
 * dmcrypt
 
-* openal
+* <del>openal</del> done
 
-* alsa utils
+* <del>alsa utils</del> done
 
-* libsdl
+* libsdl (partially done, SDLmixer, etc needs to ported still)
 
 * <del>major SSL certificates (they seem to come with firefox on suse) for git etc
   (otherwise HTTPS connection will be refused) </del> done
