@@ -34,3 +34,10 @@ others:
     mknod /dev/ttyS3 c 4 67
 
 from https://bugzilla.redhat.com/show_bug.cgi?id=196828
+
+and 
+    mknod -m 644 /dev/random c 1 8
+    mknod -m 644 /dev/urandom c 1 9
+    chown root:root /dev/random /dev/urandom
+
+http://linux.die.net/man/4/random
