@@ -43,3 +43,7 @@ and
 
 
 http://linux.die.net/man/4/random
+
+deleted sound devices etc can be regenerated using
+
+    udevadm --trigger
