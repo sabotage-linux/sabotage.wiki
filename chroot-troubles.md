@@ -33,4 +33,4 @@ others:
     mknod /dev/ttyS2 c 4 66
     mknod /dev/ttyS3 c 4 67
 
-from 
+from https://bugzilla.redhat.com/show_bug.cgi?id=196828
