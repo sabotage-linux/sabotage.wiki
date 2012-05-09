@@ -47,3 +47,12 @@ http://linux.die.net/man/4/random
 deleted sound devices etc can be regenerated using
 
     udevadm --trigger
+
+
+this could be needed as well
+
+    mkdir /dev/input
+    mknod /dev/input/event0 c 13 64
+    mknod /dev/input/event1 c 13 65
+    mknod /dev/input/event2 c 13 66
+
