@@ -7,9 +7,11 @@
 
 * security patches
 
+* <del>grsecurity</del>
+
 * crypto
 
-* alsa
+* <del>alsa</del>
 
 ##  userland:
 * dmcrypt
@@ -26,3 +28,5 @@
 * usable X11 environment with openbox/lxde
 
 * check http://git.alpinelinux.org/cgit/aports/tree/main/gcc/APKBUILD PIE-patches and SSP related stuff for gcc
+
+* userspace PAX stuff http://git.zx2c4.com/exheres/commit/?id=53edd1c867918427bf640c600e3f0becc4ea70e1
