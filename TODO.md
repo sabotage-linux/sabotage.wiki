@@ -24,3 +24,5 @@
   (otherwise HTTPS connection will be refused) </del> done
 
 * usable X11 environment with openbox/lxde
+
+* check http://git.alpinelinux.org/cgit/aports/tree/main/gcc/APKBUILD PIE-patches and SSP related stuff for gcc
