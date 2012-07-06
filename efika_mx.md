@@ -26,7 +26,7 @@ http://crux.nu/Wiki/Mdev
     #(change the tty there to tty1 and remove baudrate)
     make bootscr
 
-    cp work/boot-mmc.scr $BOOT
+    cp work/boot-mmc.scr $BOOT/boot.scr
 
 kernel:
 
