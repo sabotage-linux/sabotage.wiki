@@ -29,6 +29,7 @@ http://crux.nu/Wiki/Mdev
     cp work/boot-mmc.scr $BOOT/boot.scr
 
 rootfs
+
     cd $ROOT
     tar xf ~/Downloads/arm-bin/sabotage-rootfs.tar
 
