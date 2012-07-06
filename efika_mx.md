@@ -28,6 +28,11 @@ http://crux.nu/Wiki/Mdev
 
     cp work/boot-mmc.scr $BOOT/boot.scr
 
+rootfs
+    cd $ROOT
+    tar xf ~/Downloads/arm-bin/sabotage-rootfs.tar
+
+
 kernel:
 
     git clone git://github.com/genesi/linux-legacy.git
@@ -52,3 +57,5 @@ kernel:
 
     mkdir -p dist/lib/firmware #otherwise below command will fail with an invalid make target
     make ARCH=arm CROSS_COMPILE=arm-linux-musleabi- INSTALL_MOD_PATH=/media/3T/git-mirror/linux-legacy/dist/ modules_install
+    
+    cp -r dist/* $ROOT/
