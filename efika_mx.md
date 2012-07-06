@@ -1,8 +1,17 @@
-BOOT=/mnt/sdcard_part1_ext2
-ROOT=/mnt/sdcard_part2_ext4
-
+http://wiki.debian.org/EfikaMX/#Default_U-Boot_Environment
 http://crux-arm.nu/gitweb?p=uboot.git;a=summary
-clone, then: 
+http://crux-arm.nu/SupportedDevices/EfikaMX-SmartTop
+http://crux-arm.nu/files/devices/efikamx/
+http://crux-arm.nu/releases/2.7.1/
+rc.modules: http://dpaste.com/767857/
+http://crux.nu/Wiki/Mdev
+
+    BOOT=/mnt/sdcard_part1_ext2
+    ROOT=/mnt/sdcard_part2_ext4
+
+
+    git clone git://crux-arm.nu/crux-arm/uboot.git
+    cd uboot
 
     make mkimage
     cd devices/efikamx/
