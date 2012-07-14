@@ -41,7 +41,7 @@ rootfs ( available here http://mirror.wzff.de/sabotage/ )
     tar xf ~/Downloads/arm-bin/sabotage-rootfs.tar
 
 
-kernel:
+kernel: compile with crosscompiler (this one should work https://bitbucket.org/GregorR/musl-cross/downloads/crossx86-arm-linux-musleabi-0.9.2.tar.xz )
 
     git clone git://github.com/genesi/linux-legacy.git
     cd linux-legacy/
