@@ -28,7 +28,7 @@ http://crux.nu/Wiki/Mdev
 
     cp work/boot-mmc.scr $BOOT/boot.scr
 
-rootfs
+rootfs ( available here http://mirror.wzff.de/sabotage/ )
 
     cd $ROOT
     tar xf ~/Downloads/arm-bin/sabotage-rootfs.tar
