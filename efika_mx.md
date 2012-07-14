@@ -12,6 +12,13 @@ rc.modules: http://dpaste.com/767857/
 
 http://crux.nu/Wiki/Mdev
 
+create 2 primary partitions on your sd card
+
+msdos partition table is fine, first (/boot) partition should be at least 16MB, better 32
+
+run mkfs on them (ext2 for boot, ext4 for root)
+
+
 
     BOOT=/mnt/sdcard_part1_ext2
     ROOT=/mnt/sdcard_part2_ext4
