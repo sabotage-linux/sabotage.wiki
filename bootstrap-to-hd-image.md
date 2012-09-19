@@ -102,7 +102,11 @@ set $R in config to $IMG_MOUNT
 
 [extlinux manual](http://www.syslinux.org/wiki/index.php/EXTLINUX)
 
+in case you're using debian 6, *congratulations*! you have fdisk 2.17, where you have to do all calculations by hand! read below for how to calculate the cylinder crap.
+
 [script by landley which shows how to use cylinders etc](http://landley.net/code/mkhda.sh)
+
+[aaaand the wikipedia bg](http://en.wikipedia.org/wiki/Cylinder-head-sector)
 
     <landley> But remember, everything these days is 63/255/cylinders
     <landley> If it complains, feed it -h 255 -s 63
