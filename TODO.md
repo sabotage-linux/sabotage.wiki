@@ -7,11 +7,11 @@
 
 * security patches
 
-* <del>grsecurity</del>
+* <del>grsecurity</del> done
 
-* crypto
+* <del>crypto</del> done
 
-* <del>alsa</del>
+* <del>alsa</del> done
 
 ##  userland:
 * dmcrypt
@@ -20,7 +20,7 @@
 
 * <del>alsa utils</del> done
 
-* libsdl (partially done, SDLmixer, etc needs to ported still)
+* <del>libsdl</del> done
 
 * <del>major SSL certificates (they seem to come with firefox on suse) for git etc
   (otherwise HTTPS connection will be refused) </del> done
@@ -29,4 +29,4 @@
 
 * check http://git.alpinelinux.org/cgit/aports/tree/main/gcc/APKBUILD PIE-patches and SSP related stuff for gcc
 
-* userspace PAX stuff http://git.zx2c4.com/exheres/commit/?id=53edd1c867918427bf640c600e3f0becc4ea70e1
+* <del>userspace PAX stuff http://git.zx2c4.com/exheres/commit/?id=53edd1c867918427bf640c600e3f0becc4ea70e1</del> done
