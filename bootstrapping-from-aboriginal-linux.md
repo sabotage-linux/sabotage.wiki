@@ -1,24 +1,105 @@
-bootstrapping from aboriginal is a little more tricky because it uses uclibc, which in turn lacks posix_spawn(), required by butch.
 
-- use prebuilt system images together with the corresponding cross-compiler published on aboriginal DL site.
-- create image file at least 8GB (ext3)
-- place sabotage git and all tarballs there (using a loop mount)
-- put /opt/landley-cross-compiler/bin into PATH first
-- start qemu using ./dev-environment.sh (if it successfully finds the crosscompiler, it will display a message about successful distcc)
+## setting up sabotage
 
+git clone sabotage
+
+cd into it, run utils/build-butch.sh and use the resulting butch binary like this
+
+    butch prefetch stage0 stage1 world
+
+that' ll download all source tarballs.
+
+## setting up aboriginal
+
+if you're not on x86 or amd64, skip the distcc step
+
+grab system-image-$ARCH from landley.net
+same for cross-compiler-$ARCH (only needed for distcc)
+
+untar both
+for example
+~/qemu/aboriginal/system-image-mips
+~/qemu/aboriginal/cross-compiler-mips
+
+cd into system-image-$ARCH
+edit dev-environment.sh
+put PATH=~/qemu/aboriginal/cross-compiler-mips:$PATH as second line (this way the crosscompiler can be found and used by distcc)
+search for 2048 and replace it with 8192 (so that our work hd getting created is 8GB)
+
+./dev-environment.sh
+this'll create an 8GB "hdb.img" and start qemu
+exit qemu using CTRL-d
+
+put this into loopmount.sh
+
+    #!/bin/sh
+    mkdir -p mnt
+    sudo mount -o loop -t ext3 hdb.img mnt
+
+run sh loopmount.sh
+
+put this into prepare-sabotage-workspace-img:
+
+    #!/bin/sh
+    syntax() {
+            echo $0 sabotage-dir
+            echo "sabotage-dir must contain a tarballs dir with all tarballs"
+            echo "in case it doesnt already, call butch prefetch world"
+            echo "in your sabotage work env. that'll download everything"
+            exit 1
+    }
+    
+    if [ -z "$1" ] ; then
+            syntax
+    fi
+    
+    sabodir="$1"
+    sabogit=git://github.com/rofl0r/sabotage
+    
+    echo "assert that mnt/ in the current dir is loopmounted to the aboriginal work hd image"
+    echo "sleeping 3 seconds, press ctrl-c now if this isnt the case"
+    sleep 3
+    
+    cd mnt/
+    echo cloning repo
+    git clone $sabogit || exit 1
+    echo copying tarballs
+    time cp "$sabodir"/tarballs/* sabotage/tarballs/
+
+run it, passing your sabotage dir as argument. that'll get you a fresh checkout of sabotage plus all the earlier downloaded tarballs.
+
+    sh ./prepare-sabotage-workspace-img.sh /path/to/sabotage/dir
+
+the contents of hdb.img will be available as /home inside qemu.
+
+    sudo umount mnt/
+
+now you can launch aboriginal using CPUS=1-3 ./dev-environment.sh
+
+(note CPUS should be maximum 3, otherwise you'll start swapping with only 256 MB available inside the VM)
+
+## bootstrapping butch for the target arch
+
+bootstrapping from aboriginal is a little bit tricky because it uses uclibc, which in turn lacks posix_spawn(), required by butch.
 
 you have 2 options to bootstrap butch:
 
 a) use a musl/glibc crosscompiler (i.e. from GregorR/musl-cross) for your target and build a static butch binary
 
 b)
-- download musl 0.8.9 (because it uses the old musl-gcc wrapper which works with landleys toolchain)
-- build musl manually into a home prefix on a r/w mounted imagefile
-- use "musl-gcc -static" to build butch
+- build musl manually into a home prefix and --disable-shared, i.e. 
+    ./configure --prefix=/home/musl-prefix --disable-shared && make -j$CPUS && make install
+- use 
+    KEEP/musl-gcc-old-gen.sh /home/musl-prefix /inexistent/libc.so > /home/musl-prefix/bin/musl-gcc-old
+- use 
+    CC="/home/musl-prefix/bin/musl-gcc-old -static" make 
+  to build butch
 
-then put BUTCH_BIN=path/to/butch.binary into your stage0 config.
+then put BUTCH_BIN=/path/to/butch.binary into your stage0 config.
 
 from here on, you can continue as usual.
+
+## Misc
 
 build times usgin QEmu / armv6l on a 3.1 Ghz 8core machine:
 
