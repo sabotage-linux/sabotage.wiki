@@ -117,20 +117,27 @@ now you can launch aboriginal using CPUS=1-3 ./dev-environment.sh
 
 bootstrapping from aboriginal is a little bit tricky because it uses uclibc, which in turn lacks posix_spawn(), required by butch.
 
-you have 2 options to bootstrap butch:
+you have 2 options to bootstrap butch (butch/musl tarballs are located in sabotage/tarballs if you followed the above steps):
 
-a) use a musl/glibc crosscompiler (i.e. from GregorR/musl-cross) for your target and build a static butch binary
+a) use a musl/glibc crosscompiler (i.e. from [GregorR/musl-cross](https://bitbucket.org/GregorR/musl-cross/downloads)) for your target and build a static butch binary. this should be the fastest possible way.
+
 
 b)
 - build musl manually into a home prefix and --disable-shared, i.e. 
+
     ./configure --prefix=/home/musl-prefix --disable-shared && make -j$CPUS && make install
+
 - use 
+
     KEEP/musl-gcc-old-gen.sh /home/musl-prefix /inexistent/libc.so > /home/musl-prefix/bin/musl-gcc-old
+
 - use 
+
     CC="/home/musl-prefix/bin/musl-gcc-old -static" make 
+
   to build butch
 
-then put BUTCH_BIN=/path/to/butch.binary into your stage0 config.
+then (inside qemu) put BUTCH_BIN=/path/to/butch.binary into your stage0 config.
 
 from here on, you can continue as usual.
 
