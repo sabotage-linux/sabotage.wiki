@@ -16,21 +16,30 @@ grab system-image-$ARCH from landley.net
 same for cross-compiler-$ARCH (only needed for distcc)
 
 untar both
+
 for example
+
 ~/qemu/aboriginal/system-image-mips
+
 ~/qemu/aboriginal/cross-compiler-mips
 
+
 cd into system-image-$ARCH
+
 edit dev-environment.sh
+
 put PATH=~/qemu/aboriginal/cross-compiler-mips:$PATH as second line (this way the crosscompiler can be found and used by distcc)
+
 search for 2048 and replace it with 8192 (so that our work hd getting created is 8GB)
 
 ./dev-environment.sh
 this'll create an 8GB "hdb.img" and start qemu
+
 exit qemu using CTRL-d
 
 **important**
 in case you are building for **mips**, the GCC4 build during stage1 will fail with OOM.
+
 you need to add swap like this:
 
     dd if=/dev/zero of=swap.img count=0 bs=1 seek=256M
