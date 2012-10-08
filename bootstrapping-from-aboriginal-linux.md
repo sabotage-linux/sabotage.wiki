@@ -2,7 +2,7 @@ aboriginal is a great start platform for building sabotage, because it comes as 
 currently the only major missing arch is microblaze.
 it has support for arm4-6, mips, ppc, sh4, sparc, and of course x86 and amd64.
 
-since sabotage includes hundreds of packages, that are mostly not designed for cross-compilation, qemu + aboriginal (or similar projects) is the only viable way to bootstrap sabotage when not building for the same archictecture you host OS runs on.
+since sabotage includes hundreds of packages, that are mostly not designed for cross-compilation, qemu + aboriginal (or similar projects) is the only viable way to bootstrap sabotage when not building for the same archictecture your host OS runs on.
 
 ## setting up sabotage
 
