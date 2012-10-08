@@ -10,9 +10,10 @@ that' ll download all source tarballs.
 
 ## setting up aboriginal
 
-if you're not on x86 or amd64, skip the distcc step
+if you're not on x86 or amd64, skip the distcc/cross-compiler specific steps
 
 grab system-image-$ARCH from landley.net
+
 same for cross-compiler-$ARCH (only needed for distcc)
 
 untar both
@@ -28,7 +29,10 @@ cd into system-image-$ARCH
 
 edit dev-environment.sh
 
-put PATH=~/qemu/aboriginal/cross-compiler-mips:$PATH as second line (this way the crosscompiler can be found and used by distcc)
+put 
+    PATH=~/qemu/aboriginal/cross-compiler-mips/bin:$PATH 
+
+as second line (this way the crosscompiler can be found and used by distcc)
 
 search for 2048 and replace it with 8192 (so that our work hd getting created is 8GB)
 
