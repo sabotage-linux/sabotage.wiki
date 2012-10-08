@@ -1,4 +1,3 @@
-
 ## setting up sabotage
 
 git clone sabotage
@@ -29,6 +28,23 @@ search for 2048 and replace it with 8192 (so that our work hd getting created is
 ./dev-environment.sh
 this'll create an 8GB "hdb.img" and start qemu
 exit qemu using CTRL-d
+
+**important**
+in case you are building for **mips**, the GCC4 build during stage1 will fail with OOM.
+you need to add swap like this:
+
+    dd if=/dev/zero of=swap.img count=0 bs=1 seek=256M
+
+always launch qemu like this:
+
+    HDC=swap.img ./dev-environment.sh
+
+and after aboriginal is running, issue these two commands:
+
+    mkswap /dev/hdc
+    swapon /dev/hdc
+
+to activate the swap.
 
 put this into loopmount.sh
 
