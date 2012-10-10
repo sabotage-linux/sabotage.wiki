@@ -158,4 +158,19 @@ build times usgin QEmu / armv6l on a 3.1 Ghz 8core machine:
 
 2.5 hours for stage0.
 
+same on mipsel:
+
+    2012.10.10 02:14:12 building stage0_gcc3 (/home/sabotage.bld/src/build/build_stage0_gcc3.sh) -> /home/sabotage.bld/src/logs/build_stage0_gcc3.log
+    2012.10.10 03:23:49 building stage0_musl (/home/sabotage.bld/src/build/build_stage0_musl.sh) -> /home/sabotage.bld/src/logs/build_stage0_musl.log
+    2012.10.10 03:48:13 building stage0_mini-kernel-headers (/home/sabotage.bld/src/build/build_stage0_mini-kernel-headers.sh) -> /home/sabotage.bld/src/logs/build_stage0_mini-kernel-headers.log
+    2012.10.10 03:48:14 building stage0_butch (/home/sabotage.bld/src/build/build_stage0_butch.sh) -> /home/sabotage.bld/src/logs/build_stage0_butch.log
+    2012.10.10 03:48:14 building stage0_patch (/home/sabotage.bld/src/build/build_stage0_patch.sh) -> /home/sabotage.bld/src/logs/build_stage0_patch.log
+    2012.10.10 03:53:42 building stage0_busybox (/home/sabotage.bld/src/build/build_stage0_busybox.sh) -> /home/sabotage.bld/src/logs/build_stage0_busybox.log
+    2012.10.10 04:30:47 building stage0_binutils (/home/sabotage.bld/src/build/build_stage0_binutils.sh) -> /home/sabotage.bld/src/logs/build_stage0_binutils.log
+    2012.10.10 06:23:58 building stage0_make (/home/sabotage.bld/src/build/build_stage0_make.sh) -> /home/sabotage.bld/src/logs/build_stage0_make.log
+    2012.10.10 06:28:37 building stage0_finish (/home/sabotage.bld/src/build/build_stage0_finish.sh) -> /home/sabotage.bld/src/logs/build_stage0_finish.log
+    2012.10.10 06:28:39 done.
+
+4.25 hrs
+
 i would recommend you to save $R once you have your stage0, to save time in case you need multiple rebuilds.
