@@ -18,6 +18,8 @@ that' ll download all source tarballs.
 
 if you're not on x86 or amd64, skip the distcc/cross-compiler specific steps
 
+** important : aboriginal mips images have a broken network stack - do not enable distcc support there (i.e. no cross-compiler in PATH) **
+
 grab system-image-$ARCH from landley.net
 
 same for cross-compiler-$ARCH (only needed for distcc)
