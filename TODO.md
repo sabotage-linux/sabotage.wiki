@@ -16,6 +16,14 @@
 ##  userland:
 * dmcrypt
 
+* a lightweight, but well working desktop browser
+
+* xchat
+
+* brasero
+
+* gparted
+
 * <del>openal</del> done
 
 * <del>alsa utils</del> done
@@ -25,7 +33,7 @@
 * <del>major SSL certificates (they seem to come with firefox on suse) for git etc
   (otherwise HTTPS connection will be refused) </del> done
 
-* usable X11 environment with openbox/lxde
+* <del>usable X11 environment with openbox/lxde</del> done
 
 * check http://git.alpinelinux.org/cgit/aports/tree/main/gcc/APKBUILD PIE-patches and SSP related stuff for gcc
 
