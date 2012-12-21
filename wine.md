@@ -3,8 +3,12 @@ wine builds fine on sabotage i386
 in order to use it on x86_64, one needs to use packages built on i386 sabotage.
 
 the following 32bit packages are required in order to succesfully run simple delphi programs:
+````
 wine
 musl
+````
+
+and:
 
 32bit-packages.txt:
 ````
