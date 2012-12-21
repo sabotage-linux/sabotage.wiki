@@ -25,7 +25,8 @@ libxrender
 ncurses
 zlib-dynamic
 ````
-you can get them off /opt from a sabotage i386 image or rootfs
+you can get them off /opt from a sabotage i386 image or rootfs.
+
 from musl, we need libc.so, everything from the wine package and lib/*.so* from all other packages.
 
 make a directory to put the stuff, i use /32bit here.
