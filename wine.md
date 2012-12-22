@@ -47,3 +47,6 @@ rm lib/*.a
 ````
 now it should be possible to use /32bit/wine/bin/wine to execute windblows programs.
 
+here's a pre-made package that includes what has been done in the above steps
+http://mirror.wzff.de/sabotage/wine-i386-bundle.tar.xz
+you only need to create the ld-musl-i386.so symlink and the entry in /etc/ld-musl-i386.path
