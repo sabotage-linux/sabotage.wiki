@@ -14,11 +14,13 @@
 * <del>alsa</del> done
 
 ##  userland:
-* dmcrypt
+* <del>dmcrypt</del> done
 
 * a lightweight, but well working desktop browser
 
-* xchat
+* <del>xchat</del> done, via own ixchat (fork of xchat)
+
+* abiword
 
 * brasero
 
