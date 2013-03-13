@@ -24,7 +24,7 @@ nano /boot/extlinux.conf
 DISABLE_GRSEC=1 butch install kernel
 ```
 
-on non-x86 devices, the kernel will only build the kernel headers, since the default config
+on non-x86 devices, the "kernel" package will only build the kernel headers, since the default config
 will most likely *not* work on your device anyway.
 most ARM boards need a ton of device specific patches.
 
