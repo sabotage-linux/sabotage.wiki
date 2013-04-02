@@ -49,7 +49,7 @@ now it should be possible to use /32bit/wine/bin/wine to execute windblows progr
 
 here's a pre-made package that includes what has been done in the above steps
 
-http://mirror.wzff.de/sabotage/wine-i386-bundle.tar.xz
+http://mirror.wzff.de/sabotage/bin/wine-i386-bundle.tar.xz
 
 sha512sum: 
 2475ac72f62a7d611ab1ca14a6a58428bd07339f81e384bf1bbbd0187b2467c371f79fee9d028149eebd3c6a80999e5676364d1bc8054022f89de8cc66169b84
