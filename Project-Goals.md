@@ -4,7 +4,7 @@ sabotage (in this incarnation) strives to achieve the following goals:
 - **usable as a chroot/rootfs-builder or full-blown distro**
 - **complete desktop and/or server distro featuring the most useful applications**
   - minimal base environment: build only stage1 for a minimal set of dependencies
-  - then build the packages that floats your bloat (or everything, "butch install world")
+  - then build the packages that float your bloat (or everything, "butch install world")
 - **one language**
   - we assume knowledge of the english language is needed anyway to exploit the
     capabilities of a linux system in a creative way
