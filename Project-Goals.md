@@ -4,7 +4,7 @@ sabotage (in this incarnation) strives to achieve the following goals:
 - **usable as a chroot/rootfs-builder or full-blown distro**
 - **complete desktop and/or server distro featuring the most useful applications**
   - minimal base environment: build only stage1 for a minimal set of dependencies
-  - then build the packages that flow your bloat (or everything, "butch install world")
+  - then build the packages that floats your bloat (or everything, "butch install world")
 - **one language**
   - we assume knowledge of the english language is needed anyway to exploit the
     capabilities of a linux system in a creative way
@@ -30,7 +30,7 @@ sabotage (in this incarnation) strives to achieve the following goals:
     - udev -> busybox mdev
     - netlink -> nl-tiny
     - [TODO] alsa-lib -> tinyalsa
-    - readline -> libedit [TODO: incomplete, only works for gdb so far]
+    - readline -> libedit [TODO: incomplete, only works for gdb and mysql so far]
 - **minimal compilation times**
   - possibility for parallel builds
   - parallel downloads and builds, do not stop the whole world to wait for a download to finish
