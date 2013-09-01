@@ -20,7 +20,7 @@
 
 * <del>xchat</del> done, via own ixchat (fork of xchat)
 
-* abiword
+* <del>abiword</del>
 
 * brasero
 
