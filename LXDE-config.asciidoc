@@ -8,4 +8,6 @@ optimally, there's a Desktop entry under pcmanfm->preferences.
 if not, it can be manually started using
     pcmanfm --desktop-pref
 
+eventually, xbitmaps/xsetroot/xset has to be installed before the desktop wallpaper functionality works (it was tested and found working only after these 3 were already installed, so cant say for sure).
+
 settings are then stored to ~/.config/pcmanfm/LXDE/pcmanfm.conf
