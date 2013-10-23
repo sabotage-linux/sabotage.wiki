@@ -1,6 +1,7 @@
 the lxpanel config is located at
 /share/lxpanel/profile/LXDE/panels/panel
 alternatively at ~/.config/lxpanel/LXDE/panels/panel
+http://wiki.lxde.org/en/LXPanel
 
 the desktop wallpaper/bgcolor can be changed using pcmanfm's config:
 optimally, there's a Desktop entry under pcmanfm->preferences.
