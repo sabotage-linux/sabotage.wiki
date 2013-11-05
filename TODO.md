@@ -1,11 +1,11 @@
 # TODO
 
 ##  kernel:
-* XEN
+* XEN - needs some research
 
-* aufs
+* <del>aufs</del> not considered important anymore
 
-* security patches
+* <del>security patches</del> kernel is regularly updated
 
 * <del>grsecurity</del> done
 
@@ -16,15 +16,15 @@
 ##  userland:
 * <del>dmcrypt</del> done
 
-* a lightweight, but well working desktop browser
+* <del>a lightweight, but well working desktop browser.</del> currently lynx, dillo, netsurf, midori, and firefox are available. netsurf seems to have the best potential for a small but usable browser, but there's still work to be done.
 
 * <del>xchat</del> done, via own ixchat (fork of xchat)
 
 * <del>abiword</del>
 
-* brasero
+* brasero: current brasero seems to depend on a lot of gnome bloat: dbus, gconf, gvds, ... maybe we can find an older version that has more reasonable requirements and works with GTK+2. having to run dbus or a gconf daemon is verboten.
 
-* gparted
+* gparted : not really crucial but could be helpful for new users.
 
 * <del>openal</del> done
 
@@ -37,6 +37,6 @@
 
 * <del>usable X11 environment with openbox/lxde</del> done
 
-* check http://git.alpinelinux.org/cgit/aports/tree/main/gcc/APKBUILD PIE-patches and SSP related stuff for gcc
+* <del>check http://git.alpinelinux.org/cgit/aports/tree/main/gcc/APKBUILD PIE-patches and SSP related stuff for gcc</del> we have SSP support now, however there are a couple issues. making the toolchain PIE by default gives a bit more security, but has a performance and size impact, so we will not do it for now.
 
 * <del>userspace PAX stuff http://git.zx2c4.com/exheres/commit/?id=53edd1c867918427bf640c600e3f0becc4ea70e1</del> done
