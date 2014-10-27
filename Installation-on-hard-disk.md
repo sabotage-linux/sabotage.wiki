@@ -23,7 +23,9 @@ or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old
 
 ## Run-down for (u)EFI (64bit) installation
 Most systems use 64bit efi, exceptions are intel itanium and maybe some older apple hardware.
-- you need to install syslinux6
+Syslinux efi can only be built on a 64bit sabotage system.
+
+- you need to install the syslinux6 package
 - build your kernel
 - your first partition on your hard disk needs to be a fat32 (vfat) partition - this usage is authorised by microsoft without a license
 - in the fat partition, create a /EFI/BOOT directory
@@ -44,3 +46,10 @@ Most systems use 64bit efi, exceptions are intel itanium and maybe some older ap
 - $your_boot_params should at least contain a correct boot= stanza
 - $config_name can be anything.
 - the block between LABEL and APPEND can be repeated any number of times, for alternate kernels, rootfs-es, options etc.
+- create a file /EFI/BOOT/syslinux.cfg that contains just the line
+
+```    INCLUDE /syslinux.cfg```
+
+- this is just so one can boot MBR and efi syslinux with the same configuration, if you do not need this functionality, just put all the lines in /EFI/BOOT/syslinux.cfg without the include
+
+- you will now need to run the command ```syslinux -i $dev``` where $dev is your installation's boot (vfat) partition's device identifier (e.g. /dev/sda1)
