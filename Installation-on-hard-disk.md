@@ -19,4 +19,4 @@ or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old
 - edit extlinux.conf on the boot mount and point the kernel to boot from the root partition (if done as described, usually /dev/sda2)
 - unmount both mounts
 - dd mbr.bin (ships with extlinux) to what is to become /dev/sda in the final sys (use with the same options as in utils/write-hd-image.sh)
-- run extlinux -i on the partition that is to become the root partition
+- run extlinux -i on the partition that is to become the boot partition
