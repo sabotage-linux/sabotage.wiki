@@ -20,3 +20,27 @@ or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old
 - unmount both mounts
 - dd mbr.bin (ships with extlinux) to what is to become /dev/sda in the final sys (use with the same options as in utils/write-hd-image.sh)
 - run extlinux -i on the partition that is to become the boot partition
+
+## Run-down for (u)EFI (64bit) installation
+Most systems use 64bit efi, exceptions are intel itanium and maybe some older apple hardware.
+- you need to install syslinux6
+- build your kernel
+- your first partition on your hard disk needs to be a fat32 (vfat) partition - this usage is authorised by microsoft without a license
+- in the fat partition, create a /EFI/BOOT directory
+- copy the files menu.c32, libutil.c32, ldlinux.e64 and syslinux.efi from /lib/syslinux/efi64 to the /EFI/BOOT on the fat partition
+- create the file syslinux.cfg on the fat partition, example contents for a boot menu would be
+```
+    UI menu.c32
+    PROMPT 0
+    TIMEOUT 100
+    DEFAULT $config_name
+    LABEL $config_name
+          MENU LABEL $config_name
+          KERNEL $your_kernel
+          INITRD $your_initrd
+          APPEND $your_boot_params
+```
+- you do not have to have an initrd, if you don't, just leave the line out of the config
+- $your_boot_params should at least contain a correct boot= stanza
+- $config_name can be anything.
+- the block between LABEL and APPEND can be repeated any number of times, for alternate kernels, rootfs-es, options etc.
