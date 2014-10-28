@@ -8,7 +8,12 @@ you have to
 
 to do so, you should have full exclusive access to the harddrive.
 this may be accomplished by attaching (e.g. external usb case) the target HD to another linux PC
-or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old ubuntu CD lying around) or similar which has basic tools like fdisk (and if you want to encrypt the root partition, with cryptsetup and luks support) available.
+or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old ubuntu CD lying around) or similar which has basic tools like fdisk (and if you want to encrypt a partition, with cryptsetup and luks support) available.
+
+note that encryption of the root partition requires an initramfs with busybox and cryptsetup installed, and usage of the cryptdevice parameter (parameter on the kernel command line, which is passed to the initramfs)
+https://wiki.archlinux.org/index.php/Dm-crypt/System_configuration#cryptdevice <br>
+take a look at utils/write-hd-image-squash.sh for how to create such an initramfs. <br>
+related: [encrypted-filesystems](encrypted-filesystems)
 
 ## Run-down for MBR installation
 - use fdisk to create a 100 MB boot partition, followed by the root partition and optionally a swap partition and mark the boot partition as bootable
