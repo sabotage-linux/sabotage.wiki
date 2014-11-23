@@ -1,4 +1,5 @@
 installing sabotage on a hard disk is conceptually equivalent to what is described in [bootstrap-to-hd-image](bootstrap-to-hd-image)
+check out [squash-tool usage](squash-tool-usage) for a different approach to installing sabotage
 
 you have to
 - create the partitions
