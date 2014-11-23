@@ -42,4 +42,38 @@ bootdev should be the boot partition
 This will move the kernel, initramfs, squashfs and src tarball in dst to be named old, and moves the ones from src to be the default boot. it will also update the bootloader configuration. After this, you will have two boot options: one to boot your old root+initramfs+kernel, and the default to boot the new one.
 
 # interactive mode
-if install is called without arguments, it should start to ask questions interactively. This is highly experimental and will prbably launch a nuke. Or something.
+if install is called without arguments, it should start to ask questions interactively. This is highly experimental and will probably launch a nuke. Or something.
+
+# Example usage
+I have a sabotage chroot in /opt/sabotage on a distant build host. I want to install sabotage on a machine that currently has no linux installed (chroot install not possible).
+
+1. enter_chroot
+
+## If i have a linux machine on hand:
+1. squash-tool tarball /tmp/sabotage.tar.xz
+1. copy /opt/sabotage/tmp/sabotage.tar.xz to your linux machine
+1. extract tarball into a directory
+1. insert usb drive (/dev/sdb in this example)
+1. ./squash-tool chroot directory_where_extracted
+1. squash-tool install /dev/sdb 2G n #be careful, this'll clobber /dev/sdb)
+
+## If i do not have a linux machine on hand:
+1. squash-tool install /tmp/sabotage.img 2G n
+1. copy /opt/sabotage/tmp/sabotage.img to a windows host
+1. you can use http://sourceforge.net/p/usbwriter/wiki/Documentation/ to copy the image to an usb disk
+
+## common
+1. insert usb disk to host and boot off it
+1. log in
+
+## if you want to customize before installation
+lets say I want to edit /etc/fstab.
+you can not do it here because /boot contains install files, so they will just be copied, so you have to:
+
+1. squash-tool chroot /boot
+1. cp /etc/fstab /tmp
+1. mount --bind /tmp/fstab /etc/fstab
+1. edit /etc/fstab
+
+## finishing off
+1. squash-tool install /dev/sda 4G btrfs #this will clobber /dev/sda
