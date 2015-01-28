@@ -4,9 +4,6 @@ here's an article how to set the default soundcard: https://wiki.archlinux.org/i
 
 it also has info about test programs.
 
-<del>currently there is a bug that makes snd_pcm_hw_params_get_period_size() return 0, which subsequently causes a div by zero.</del>
-
-
 alsactl init X, where X is the number of the soundcard (usually 2)
 and setting the default soundcard as described in the above article:
 
