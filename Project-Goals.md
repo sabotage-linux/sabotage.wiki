@@ -14,7 +14,6 @@ sabotage (in this incarnation) strives to achieve the following goals:
   - provide stub version of gettext (gettext-tiny) to keep configure scripts
     happy.
 - **minimal bloat**
-  - support only one language, english
   - avoid resource-hungry C++, python, perl programs when possible
     - base system is completely C++ free, at least
     - perl is needed for extlinux and openssl :(
