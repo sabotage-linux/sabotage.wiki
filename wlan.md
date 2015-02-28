@@ -10,7 +10,7 @@ dhclient wlan0
 * add your profiles to `/etc/wpa_supplicant.conf`
 
 #### lightweight auto-connect
-`wpa_supplicant` ships almost everything to automatically connect to the first available hotspot and a static IP or do DHCP. You just need to glue it together with the following scripts.
+`wpa_supplicant` ships almost everything to automatically connect to the first available hotspot and get a static IP or do DHCP. You just need to glue it together with the following scripts.
 * add this line to your `/etc/wpa_supplicant.conf`:
 ```
 ctrl_interface=/run/wpa_supplicant
