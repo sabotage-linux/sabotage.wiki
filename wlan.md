@@ -30,7 +30,7 @@ fi
 ```shell
 #!/bin/sh
 wpa_supplicant -B -Dwext -iwlan0 -c /etc/wpa_supplicant.conf
-wpa_cli -B -p/run/wpa_supplcant -a /local/bin/wpa_cli_action.sh
+wpa_cli -B -p/run/wpa_supplicant -a /local/bin/wpa_cli_action.sh
 ```
 * `chmod +x /local/bin/wpa_cli_action.sh /local/bin/wifi-auto.sh`
 * execute `wifi-auto.sh` and check if DHCP works
