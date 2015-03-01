@@ -22,6 +22,7 @@ ctrl_interface=/run/wpa_supplicant
 if [ "$2" == "CONNECTED" ]; then
     dhclient "$1"
     # cp /etc/resolv.conf /mnt/some-chroot/etc/resolv.conf
+    # ESSID=$(iwconfig wlan0 | grep 'ESSID:' | cut -d '"' -f 2)
     # ... (add your hacks here, eg. static IPs depending on the network etc.)
 fi
 ```
