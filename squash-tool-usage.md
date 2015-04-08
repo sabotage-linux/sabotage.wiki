@@ -10,16 +10,21 @@ Will install a squash-based sabotage system to a device or image file.
 
 **warning: this will clobber a whole device**
 
-usage is: squash-tool install path fat_size (n|rw_type image_size)
+usage is: squash-tool install path fat_size (n|rw_type [image_size] [keyring device])
 
-If path is not a block device, it is assumed to be an image file. In this case the total image size has to be given along with the boot fat partition. If path is a block device, whole-device install is assumed and the image_size argument is not needed (it is ignored)
+If path is not a block device, it is assumed to be an image file. In this case the total image size has to be given along with the boot fat partition size. If path is a block device, whole-device install is assumed and the image_size argument is not needed (it is ignored, and instead interpreted as next argument mhich is keyring device)
 
-rw_type is the read-write filesystem. for this to work you will need to mount it in /etc/fstab (there are comments in that file that should help.
+rw_type is the read-write filesystem.
 
 sizes can be given as for dd (they are passed directly to dd), with suffxes M G and T for Megabyte, Gigabyte and Terabyte respectively.
 
+keyring device is a partition (logically should be on removable media) where the Luks disk encyption keys will be stored.
+
 ### squash-tool tarball
 This mode creates a tarball that can then be used to create images, install to devices or update existing installs.
+
+### squash-tool update
+In this mode you can use an extracted tarball made with the tarball mode and update you existing sabotage+squash system. First argument is the directory the update was unpacked to, second argument is boot device or directory (i.e usually /dev/sda1 or /boot), the third argument is the keyring device if you have a luks-enabled install. You can update a running system or a system on an inactive partition, depending on whether the second argument is a mountpoint or a device.
 
 ### squash-tool chroot
 To use the tool from a tarball, you should extract it and then use "./squash-tool chroot .", from in here you can customize your install (using bind mounts) and then install to a device or image (or even create a new tarball). To have files persist after exiting the chroot, you should use the /tmp/boot directory which is the directory the tarball was extrated to.
