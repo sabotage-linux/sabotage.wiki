@@ -14,7 +14,7 @@ or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old
 
 note that encryption of the root partition requires an initramfs with busybox and cryptsetup installed, and usage of the cryptdevice parameter (parameter on the kernel command line, which is passed to the initramfs)
 https://wiki.archlinux.org/index.php/Dm-crypt/System_configuration#cryptdevice <br>
-take a look at utils/write-hd-image-squash.sh for how to create such an initramfs. <br>
+take a look at KEEP/squash-tool (mkinitramfs function) for how to create such an initramfs. <br>
 related: [encrypted-filesystems](encrypted-filesystems)
 
 ## Run-down for MBR installation
