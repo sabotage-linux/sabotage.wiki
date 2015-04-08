@@ -10,3 +10,5 @@ the other infrastructure needed is already installed by default.
 https://github.com/sabotage-linux/sabotage/commit/310a4497ee9377606405c8a205b99bce97a3eff5
 
 the required kernel parameters are enabled as well.
+
+[squash-tool](https://github.com/sabotage-linux/sabotage/wiki/squash-tool-usage) supports this automatically.
