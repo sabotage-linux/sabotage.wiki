@@ -82,3 +82,6 @@ you can not do it here because /boot contains install files, so they will just b
 
 ## finishing off
 1. squash-tool install /dev/sda 4G btrfs #this will clobber /dev/sda
+
+## encryption
+if you want to use btrfs multi-device support and still encrypt all devices that are used, all you need to de is manually encrypt the device, add the keys as keyring_device/partUUID_LuksKey[slotnum], then add the device to your btrfs filesystem. The commands to encrypt the device can be abtained by looking at the squash-tool source.
