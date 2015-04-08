@@ -2,7 +2,7 @@ squash-tool is an alternate installer for sabotage. It can create install or liv
 
 squashfs is a **read-only** filesystem for linux, this means that you will need to adapt your filesystem before installation.
 
-squash-tool can additionally configure an rw partition using ext4 or btrfs.
+squash-tool can additionally configure an rw partition using btrfs.
 
 # Modes
 ### squash-tool install
