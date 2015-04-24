@@ -5,7 +5,7 @@ This is what you need to do to have the best of you graphics card.
 
 You basically need to install:
 * xf86-video-intel
-* mesalib (comes with xorg-server)
+* xf86-input-evdev
 
 ### Tips
 If you are seeing you screen tearing, you should add these lines:
