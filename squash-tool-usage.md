@@ -20,6 +20,8 @@ sizes can be given as for dd (they are passed directly to dd), with suffxes M G 
 
 keyring device is a partition (logically should be on removable media) where the Luks disk encyption keys will be stored.
 
+**Note: if you are installing to an efi system, you will need to manually add the bootloader entry to the efi boot manager. The path to the efi application is \efi\boot\bootx64.efi. This is not needed on removable media where the default path is loaded automatically.**
+
 ### squash-tool tarball
 This mode creates a tarball that can then be used to create images, install to devices or update existing installs.
 
