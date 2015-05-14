@@ -19,3 +19,5 @@ EndSection
 ```
 In your xorg.conf or in a separated e.g /etc/X11/xorg.conf.d/30-intel.conf file.  
 This will prevent you screen from tearing.
+
+Note:  The instructions described above should work in 90% or more of cases.  If you still have issues (particularly on laptops), check your dmesg and Xorg.log for errors related to the video driver.  See whether X is booting with VESA, the Framebuffer, or with the Intel Driver.  All three should work... At least one individual has resolved his Intel video driver issues on Sabotage by recompiling the kernel and migrated to Linux Kernel version 4.1 -- which has the latest patches from Intel.  Lower hanging fruit is to first attempt to get the VESA or framebuffer device working, and try the steps listed above.
