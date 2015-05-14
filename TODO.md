@@ -16,7 +16,7 @@
 ##  userland:
 * <del>dmcrypt</del> done
 
-* NOTE: (from bitshark) :  Recommend strongly consider the use of Qt4 / Qt5 libraries and apps built on this platform rather than GTK2 with a million dependencies.  The bloat is much lower for QT5, and the apps are faster.   Furthermore, with LXQT out now and getting more popular, there is a DE based on QT and not GTK2.  Just a thought in any case.
+* NOTE: (from bitshark) :  Recommend considering the use of Qt4 / Qt5 libraries for X11 Desktop env rather than GTK2 with a million dependencies.  The bloat is much lower for QT5, and the apps are much faster than QT4.   Furthermore, with LXQT out now and getting more popular, there is a DE that is native QT.  There are also many lightweight browsers based on QT5. http://qt-apps.org/  Just a thought in any case.
 
 * <del>a lightweight, but well working desktop browser.</del> currently lynx, dillo, netsurf, midori, and firefox are available. netsurf seems to have the best potential for a small but usable browser, but there's still work to be done.
 
