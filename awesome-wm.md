@@ -1,5 +1,3 @@
-Currently the recipes for `awesome` are located [here](https://github.com/robotanarchy/sabotage/tree/awesome-wm). A pull request will be made once these are considered good enough.
-
 ### Installation
 `butch install awesome`
 
