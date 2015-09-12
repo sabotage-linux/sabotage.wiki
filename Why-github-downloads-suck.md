@@ -2,6 +2,7 @@
 HTTPS is a nice feature to have *additionally* to regular HTTP downloads.
 HTTPS only though is an unnecessary restriction and make it impossible to download with older clients
 or embedded devices (think NAS, routers, home-theater boxes etc) which typically ship busybox wget which doesn't implement support for HTTPS.
+Additionally, HTTPS downloads are slower due to crypto overhead.
 # No choice of compression algorithm
 Github tag downloads are only available as .zip (which is for windows people) and .tar.gz.
 usually one would want the download as tar.xz, which compresses up to 50% better, and so has a considerable impact on download transfer times and harddisk usage.
