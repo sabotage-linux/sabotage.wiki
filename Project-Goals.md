@@ -16,7 +16,6 @@ sabotage (in this incarnation) strives to achieve the following goals:
 - **minimal bloat**
   - avoid resource-hungry C++, python, perl programs when possible
     - base system is completely C++ free, at least
-    - perl is needed for extlinux and openssl :(
   - remove dependencies
     - build kernel without perl (thanks to landley's patch series)
     - replace CMAKE horror with Makefile when feasible
