@@ -88,7 +88,7 @@ sabotage (in this incarnation) strives to achieve the following goals:
    - no suid binaries (FIXME: currently Xfbdev needs suid-root)
    - core packages are statically built, this removes all dynamic linking attack vectors
    - strong blowfish password hashes
-   - grsecurity patched kernel (optional)
+   - <strike>grsecurity patched kernel (optional)</strike>
    - FIXME: the filesystem has not been audited yet, at this point it is likely that some
      permission vulns exist.
    - FIXME: packages are not always up-to-date and including the latest security fixes
