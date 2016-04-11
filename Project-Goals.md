@@ -27,7 +27,9 @@ sabotage (in this incarnation) strives to achieve the following goals:
     - gettext -> gettext-tiny
     - udev -> busybox mdev
     - netlink -> nl-tiny
-    - [TODO] alsa-lib -> tinyalsa
+    - ncurses -> netbsd-curses
+    - zlib -> sortix libz
+    - <strike>[TODO] alsa-lib -> tinyalsa</strike> (tinyalsa has a too limited feature set)
     - readline -> libedit [TODO: incomplete, only works for gdb and mysql so far]
 - **minimal compilation times**
   - possibility for parallel builds
