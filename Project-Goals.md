@@ -84,7 +84,7 @@ sabotage (in this incarnation) strives to achieve the following goals:
      - unfortunately that means a few packages are not very up-to-date, and must be forked
        if they should be extended. a notable example is gnumeric.
    - no dbus dependency!
-   - no systemd, no pulseaudio, no *kit, no libcanberra
+   - no systemd, no pulseaudio, no *kit
 - **security**
    - no suid binaries (FIXME: currently Xfbdev needs suid-root)
    - core packages are statically built, this removes all dynamic linking attack vectors
