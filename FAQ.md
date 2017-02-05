@@ -1,5 +1,6 @@
 ### Q: Why do you use GCC 4.7.4 instead of latest 6.x ?
 A: Regarding the toolchain, we prefer "tried and true" over "latest and greatest". An additional reason is that GCC 4.7.4 is the last GCC version before the C++ conversion, that means GCC 4.7.4 is the latest GCC version that can be bootstrapped with only a C compiler. Since (for simplicity and speed reasons) our Stage0 bootstrap-compiler is GCC 3.4.6, if we wanted to use a newer compiler we would have to build 4.7.4 anyway as an intermediate compiler to get a halfways-recent C++ compiler so we can compile GCC 4.8.x+.
+UPDATE: GCC 6.3.0 has hit the repo and we may eventually make it the default compiler in the near future.
 
 ### Q: Why don't you use the latest busybox version ?
 A: We use a custom version of busybox 1.20.2 that was heavily patched and tuned so all of its built-in commands like awk, sed, grep, sh, etc are sufficiently bugfree and POSIX conforming that we can build the entire distro on top of it. Security fixes have been backported as well.
