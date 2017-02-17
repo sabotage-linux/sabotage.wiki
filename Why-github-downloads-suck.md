@@ -1,12 +1,7 @@
 # Abstract
 This document lists reasons why you should not use the automatic "download-from-tag" feature of github rather than manually drafting proper release tarballs.
-Luckily, github offers a feature called "draft a release" which lets you attach a manually created tarball to a tag. Used like this, only the critics about HTTPS-only (first point) applies.
+Luckily, github offers a feature called "draft a release" which lets you attach a manually created tarball to a tag. Used like this, only the critics about HTTPS-only (last point) applies.
 
-### HTTPS only
-HTTPS is a nice feature to have *additionally* to regular HTTP downloads.
-HTTPS only though is an unnecessary restriction and make it impossible to download with older clients
-or embedded devices (think NAS, routers, home-theater boxes etc) which typically ship busybox wget which doesn't implement support for HTTPS.
-Additionally, HTTPS downloads are slower due to crypto overhead.
 ### No choice of compression algorithm
 Github tag downloads are only available as .zip (which is for windows people) and .tar.gz.
 usually one would want the download as tar.xz, which compresses up to 50% better, and so has a considerable impact on download transfer times and harddisk usage.
@@ -25,3 +20,9 @@ if you happen to find such a tarball on the harddisk, you'll need to use "tar tf
 
 ### mismatch of tarball name and extracted directory
 usually it's considered good practice if a tarball named foo-1.0.4.tar.gz extracts to a directory named "foo-1.0.4". this is done right in about 90% of all packages used by sabotage and makes it easier to deal with from automated scripts. with github however, the tarball will be named "v1.0.4.tar.gz" and the extracted directory "foo-1.0.4".
+
+### HTTPS only
+HTTPS is a nice feature to have *additionally* to regular HTTP downloads.
+HTTPS only though is an unnecessary restriction and make it impossible to download with older clients
+or embedded devices (think NAS, routers, home-theater boxes etc) which typically ship busybox wget which doesn't implement support for HTTPS.
+Additionally, HTTPS downloads are slower due to crypto overhead, and in case of high packet loss, it's almost impossible to establish a TLS connection to begin with.
