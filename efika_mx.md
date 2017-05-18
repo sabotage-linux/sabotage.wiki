@@ -8,7 +8,7 @@ http://crux-arm.nu/files/devices/efikamx/
 
 http://crux-arm.nu/releases/2.7.1/
 
-rc.modules: http://dpaste.com/767857/
+rc.modules: http://dpaste.com/767857/ (link is dead, use the default kernel config from efika kernel repo, then go `s/=m$/=y/` on the whole file to buid all modules statically into the kernel, so you dont have to mess with kernel modules loading!)
 
 http://crux.nu/Wiki/Mdev
 
@@ -35,7 +35,7 @@ run mkfs on them (ext2 for boot, ext4 for root)
 
     cp work/boot-mmc.scr $BOOT/boot.scr
 
-rootfs ( available here http://mirror.wzff.de/sabotage/ )
+rootfs ( available here http://ftp.barfooze.de/pub/sabotage/ )
 
     cd $ROOT
     tar xf ~/Downloads/arm-bin/sabotage-rootfs.tar
