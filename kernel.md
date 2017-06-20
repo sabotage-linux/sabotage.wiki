@@ -5,23 +5,16 @@ to build it for i386 and x86_64, use
 ```sh
 butch install kernel
 ```
-that will build a hardened kernel with grsecurity applied
+that will build a standard kernel with the config file KEEP/linux.conf (edit that if you need additional drivers, and don't forget to open a PR so others can benefit too)
 
-```sh
-DISABLE_GRSEC=1 butch install kernel
-```
-will build a standard kernel without grsec
 
 the sabotage images i distribute are built with both kernels.
 basically i do the following:
 
 ```sh
 butch install kernel
-mv /boot/vmlinux /boot/vmlinux-grsec
-mv /boot/System.map /boot/System.map-grsec
 nano /boot/extlinux.conf
-# copy paste the sabotage section and modify it to vmlinuz-grsec and sabotage-grsec as section name
-DISABLE_GRSEC=1 butch install kernel
+# edit APPEND line if you need special kernel command line switches
 ```
 
 on non-x86 devices, the "kernel" package will only build the kernel headers, since the default config
