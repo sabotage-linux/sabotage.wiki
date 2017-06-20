@@ -64,6 +64,12 @@ CONFIG_EXTRA_FIRMWARE=""
 Edit it to the list of firmware blobs you want to build into the
 kernel.
 
+Then add this line right below it:
+
+```
+CONFIG_EXTRA_FIRMWARE_DIR="/lib/firmware"
+```
+
 You can find a table of the correct blobs for each GPU family and
 model at the gentoo wiki ->
 https://wiki.gentoo.org/wiki/Radeon#Firmware .
