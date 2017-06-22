@@ -216,3 +216,53 @@ like that.
 This table on the gentoo wiki provides driver names for each GPU so
 you can grep for it:
 https://wiki.gentoo.org/wiki/Radeon#Installation
+
+# Unlocking clock rates on cards with quirks
+The kernel throttles some specific radeon cards due to potential
+instability, including mine. This lowers clock speed by even 50%.
+
+Some time ago I wrote a guide to get rid of these quirks:
+https://gist.github.com/Francesco149/0302fbb5e056f3339ae17d3c13257929
+
+It's for ubuntu, but you can just copy ```/src/build/kernel```
+to somewhere, cd into it and follow along with the edits.
+
+Once you know which files you will be editing, you can init a git
+repo with the clean files so you can easily generate a patch file
+later:
+
+```
+git init
+git add ./path/to/some/file.c
+git commit -m "clean"
+# ...
+# do edits
+# ...
+git diff > kernel-disable-radeon-quirks.patch
+```
+
+You can then add this patch to the kernel package or make a copy
+of the kernel package with the patch. Just make sure it's applied
+after all the other patches.
+
+Here's an example of applying the patch on sabotage for my r9 270x:
+https://github.com/Francesco149/sabotage/commit/73147e8f65b9311f366fd99bfa4b5ee82dd0d6cc
+
+Note that you won't have the debug fs to check gpu clocks and force
+power levels unless you enable it in your kernel configuration,
+but you will likely be able to notice higher fps and louder fans
+in tests such as ```vblank_mode=0 glxgears``` .
+
+Make sure to keep a backup boot entry with a clean kernel if you
+want to be safe, but you can always repair your system by chrooting
+from any live cd if the kernel stops booting.
+
+I use this tweak and it yields up to 50% performance increase in
+most games and benchmarks.
+
+Stability is actually unaffected, so the bug was probably solved a
+long time ago or it only affects specific hardware combinations.
+
+In this bug report you can find users reporting various cards that
+benefit from this:
+https://bugs.freedesktop.org/show_bug.cgi?id=76490
