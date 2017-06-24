@@ -140,6 +140,20 @@ overwritten by installing packages or updating them.
 You can also use ~/.xinitrc, but it will only apply to your current
 user.
 
+You might also want to enable various options such as disabling
+forced vsync on some cards and enabling dri3 (boosts performance by
+~25%) by creating a ```/share/X11/xorg.conf.d/10-device.conf```
+with the following contents:
+
+```
+Section "Device"
+    Identifier "ATI"
+    Option "SwapbuffersWait" "0"
+    Option "AccelMethod" "glamor"
+    Option "DRI3" "1"
+EndSection
+```
+
 # Troubleshooting
 If anything goes wrong, the first thing you should do is ensuring
 that the correct mesalib is linked:
