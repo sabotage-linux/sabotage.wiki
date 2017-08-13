@@ -11,7 +11,7 @@ This will break automated download scripts which do checksum verification.
 ### autoconf-dilemma
 many projects are using autoconf, which is designed such that the developer of the source code package creates
 a configure script as part of the release workflow. since configure scripts are huge, generated, and change often they are usually not checked-in into the source code repo. as a result lazy maintainers leave the onus to create the portable configure script to the user, which has to have the right versions of autoconf, automake, libtool, and all the m4 macros of all the used libraries. usage of "autogen.sh" puts a lot of burden and dependencies on the consumer, which can easily be avoided if the portable configure script is created as part of a proper "make dist" workflow, which results in a designated release tarball hosted on some other service than github.
-### missing supmodules
+### missing submodules
 if submodules are used, their sources will not recursively be added to the github release tarball.
 as such, the tarball is basically worthless, since the user will need to have a git client installed anyway
 to check out the missing submodules.
