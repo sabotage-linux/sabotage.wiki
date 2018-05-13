@@ -60,3 +60,7 @@ Syslinux efi can only be built on a 64bit sabotage system.
 - this is just so one can boot MBR and efi syslinux with the same configuration, if you do not need this functionality, just put all the lines in /EFI/BOOT/syslinux.cfg without the include
 
 - you will now need to run the command ```syslinux -i $dev``` where $dev is your installation's boot (vfat) partition's device identifier (e.g. /dev/sda1)
+
+## installation on USB media
+when the kernel tries to open the rootfs, USB drivers may not be loaded yet.
+thus you should add `rootwait` to the kernel command line, e.g. `root=/dev/sdb1 rootwait`
