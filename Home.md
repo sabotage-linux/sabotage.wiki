@@ -4,5 +4,3 @@ Make sure that you have read the **[COOKBOOK](https://github.com/sabotage-linux/
 
 click here for the index
 [pages](https://github.com/rofl0r/sabotage/wiki/_pages)
-
-[[_TOC_]]
