@@ -1,0 +1,1 @@
+this page is now available as https://github.com/sabotage-linux/sabotage/wiki/Running-a-minimal-ubuntu-rootfs-as-regular-user
