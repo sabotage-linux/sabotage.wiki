@@ -53,9 +53,11 @@ where username is your username.
 
 - get super-chroot (it's like a 20 line version of bubblewrap)
 
+```
     $ mkdir KEEP ; cd KEEP
-    $ wget https://github.com/sabotage-linux/sabotage/blob/4d436870d2173ebc05c1ab1f7e8e4ec7693bffb0/KEEP/super_chroot.c
+    $ wget https://raw.githubusercontent.com/sabotage-linux/sabotage/4d436870d2173ebc05c1ab1f7e8e4ec7693bffb0/KEEP/super_chroot.c
     $ cd ..
+```
 
 - remove the 3 lines containing the string "tarballs" in KEEP/super_chroot.c
 
