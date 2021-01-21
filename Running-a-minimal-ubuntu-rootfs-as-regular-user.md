@@ -1,4 +1,4 @@
-sometimes it's convenient to run a specific piece of software that's either only available for ubuntu (or glibc), or building it would require to build a huge clusterfuck of dependencies. here's how you can use ubuntu inside your sabotage install (and as regular user at that).
+sometimes it's convenient to run a specific piece of software that's either only available for ubuntu (or glibc), or building it would require to build a huge clusterfuck of dependencies. here's how you can use ubuntu inside your sabotage install (or any other distro) as regular user and without having to pre-allocate gigabytes of harddisk space for a VM.
 
 ## step 1: prepare rootfs
 
@@ -106,6 +106,10 @@ export K="$H"/KEEP
 export R="$SABOTAGE_BUILDDIR"
 ```
 
-now you can use `./enter-chroot` to chroot into the ubuntu rootfs as regular user. the first thing you want to do is run `apt update` and then install some tools your need inside the chroot.
+now you can use `./enter-chroot` to chroot into the ubuntu rootfs as regular user.
+
+## inside the rootfs
+
+the first thing you want to do is run `apt update` and then install some tools your need inside the chroot.
 
 good luck!
