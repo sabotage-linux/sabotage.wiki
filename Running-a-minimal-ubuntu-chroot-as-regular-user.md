@@ -1,5 +1,7 @@
 sometimes it's convenient to run a specific piece of software that's either only available for ubuntu (or glibc), or building it would require to build a huge clusterfuck of dependencies. here's how you can use ubuntu inside your sabotage install (and as regular user at that).
 
+## step 1: prepare rootfs
+
 - prepate a directory in your home:
 
 ```
@@ -41,6 +43,39 @@ where username is your username.
 ```
     $ echo "nameserver 8.8.8.8" > root/etc/resolv.conf
 ```
+
+## step 2: prepare tools to enter the chroot
+
+### variant 1 (most generic): using proot
+
+proot allows to chroot as regular user almost everywhere. it achieves this by using ptrace().
+this works even on kernels as ancient as 2.6.32. i've uploaded a [statically linked binary](http://ftp.barfooze.de/pub/sabotage/bin/proot-static_x86_64.xz).
+
+```
+    $ proot -0 -k "3.8.0" -b /dev:/dev -b /proc -r root/ /bin/bash
+```
+
+the only alternatives i'm aware of to achieve the same result as proot (on kernels without USER_NS) is fakeroot and fakechroot, but i really don't recommend them after wasting several hours trying to get them to work.
+especially fakeroot is a huge turd of code full of cruft and glibc-specific assumptions which doesn't even compile on ubuntu. the rest is fragile bash scripts which reference each other so it's really hard to set them up in a way they
+find the required files when you can't do a system-wide install.
+fakeroot and fakechroot are also full of hardcoded paths to glibc dynlinker and libc files, ldconfig and so on, they're really just a huge mess and shouldn't be used.
+
+### variant 2 (bubblewrap):
+
+bubblewrap requires USER_NS support built into the kernel. this is the default on most distro kernels > 3.8.0.
+i uploaded a [statically linked binary](http://ftp.barfooze.de/pub/sabotage/bin/bubblewrap-static_x86_64.xz).
+it's got lots of options. following stanza allows us to successfully use the rootfs.
+
+
+```
+    $ bwrap --proc /proc --dev /dev --ro-bind /etc/resolv.conf /etc/resolv.conf --tmpfs /dev/shm --bind ./root / --uid 0 --gid 0 --unshare-user --chdir / /bin/bash
+```
+
+bubblewrap is refreshingly lightweight and generic. certainly the recommended option if your distro ships it and your kernel supports USER_NS.
+
+### variant 3: sabotage's super_chroot.c
+
+like bubblewrap, it uses USER_NS, but it's much lighter. basically it's a 20 line C file.
 
 - copy from sabotage git dir the file enter-chroot to your ~/ubuntu dir:
 
