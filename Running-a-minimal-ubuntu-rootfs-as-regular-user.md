@@ -113,3 +113,66 @@ now you can use `./enter-chroot` to chroot into the ubuntu rootfs as regular use
 the first thing you want to do is run `apt update` and then install some tools your need inside the chroot.
 
 good luck!
+
+## addendum: making gnu tar less annoying
+
+gnu tar has the idiotic property to try to chown extracted files to the user id that's stored in them.
+that might be helpful if you make local backups, however in the internet age 99% of your tarballs come from the net, and you certainly don't want to create files with random UIDs. additionally, this fails as we can't chown files. the default should be other way round, pass a specific option if you *do* want to extract user ids as root.
+
+anyway, here's the step-by-step guide how we can fix it without modifying every call to tar:
+(if you just want the solution, skip to the end)
+
+- ubuntu uses GNU tar 1.30 as can be seen from the verbose output with --version.
+- we download GNU tar 1.30 tarball, and extract it... with --no-same-owner, since without it even that fails...
+- tracing what the --no-same-owner does in the code leads us to src/extract.c, specifically this snippet:
+
+```c
+void
+extr_init (void)
+{
+  we_are_root = geteuid () == ROOT_UID; 
+  same_permissions_option += we_are_root;
+  same_owner_option += we_are_root;
+```
+the config parser earlier sets same_owner_option to -1 if the option `--no-same-owner` is passed.
+so we want to patch this code that we_are_root is 0 rather than 1. we could do this in this very same file and compile gnu tar 1.30 from source, then replace the binary in /usr/bin. however that's too much effort and we don't know whether ubuntu has other stuff added to their tar version that might be needed somewhere.
+thus, we just patch the existing binary.
+
+- let's disassemble the binary and look for the geteuid() call:
+
+`objdump -dr /usr/bin/tar | less` leads us to the only spot in the binary where it is called:
+
+```asm
+   192e5:       e8 d6 0e ff ff          callq  a1c0 <geteuid@plt>
+   192ea:       85 c0                   test   %eax,%eax
+   192ec:       0f 94 c0                sete   %al
+   192ef:       31 ff                   xor    %edi,%edi
+   192f1:       88 05 29 4e 05 00       mov    %al,0x54e29(%rip)        # 6e120 <stderr@@GLIBC_2.2.5+0x340>
+```
+the stderr stuff is misleading, this is just an offset into the .data segment.
+what we can do to patch this is to replace the test "is eax (funtion return value) 0 ? if so, put 1 into al, else 0" with "put zero into al".
+so we need to find the opcode sequence to do this. xor eax, eax is known to put 0 into eax and using very few opcodes to do so.
+
+- let's write a tiny asm file to see what hexadecimal values for the opcodes are generated.
+
+xor.s:
+```asm
+.global foo
+.type foo @function
+foo:
+        xor %eax, %eax
+```
+
+- compile it with gcc: `gcc xor.s -c`
+
+- and look at the result with objdump: `objdump -d xor.o`:
+
+```
+0000000000000000 <foo>:
+   0:   31 c0                   xor    %eax,%eax
+```
+ok, so xor eax, eax is 31c0. so we need to look for e8d60effff85c00f94c0 in the binary and replace it with e8d60effff31c0909090. for the search we include the e8d60effff prefix of the seteuid() call so we find the right spot in the binary. 85c0 is replaced with 31c0 and the remaining three bytes overwritten with 0x90 which means "nop".
+
+-open /usr/bin/tar with hexedit , search for e8d60effff85c00f94c0 and then overwrite the 85c00f94c0 sequence with 31c0909090, and save (F2).
+
+done, finally GNU tar behaves as it should.
