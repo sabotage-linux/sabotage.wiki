@@ -116,10 +116,10 @@ good luck!
 
 ## addendum: making gnu tar less annoying
 
-gnu tar has the idiotic property to try to chown extracted files to the user id that's stored in them.
+gnu tar has the idiotic property to try to chown extracted files to the user id that's stored in them if run as root.
 that might be helpful if you make local backups, however in the internet age 99% of your tarballs come from the net, and you certainly don't want to create files with random UIDs. additionally, this fails as we can't chown files. the default should be other way round, pass a specific option if you *do* want to extract user ids as root.
 
-anyway, here's the step-by-step guide how we can fix it without modifying every call to tar:
+anyway, here's the step-by-step guide how we can fix it without modifying every call to tar in existing scripts:
 (if you just want the solution, skip to the end)
 
 - ubuntu uses GNU tar 1.30 as can be seen from the verbose output with --version.
@@ -173,6 +173,6 @@ foo:
 ```
 ok, so xor eax, eax is 31c0. so we need to look for e8d60effff85c00f94c0 in the binary and replace it with e8d60effff31c0909090. for the search we include the e8d60effff prefix of the seteuid() call so we find the right spot in the binary. 85c0 is replaced with 31c0 and the remaining three bytes overwritten with 0x90 which means "nop".
 
--open /usr/bin/tar with hexedit , search for e8d60effff85c00f94c0 and then overwrite the 85c00f94c0 sequence with 31c0909090, and save (F2).
+- open /usr/bin/tar with hexedit , search for e8d60effff85c00f94c0 and then overwrite the 85c00f94c0 sequence with 31c0909090, and save (F2).
 
 done, finally GNU tar behaves as it should.
