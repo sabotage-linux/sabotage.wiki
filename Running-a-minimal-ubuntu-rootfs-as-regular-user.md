@@ -21,7 +21,7 @@ sometimes it's convenient to run a specific piece of software that's either only
 if your tar is from GNU coreutils, use instead:
 
 ```
-    $ tar --same-owner -xf ubuntu-base-20.04.1-base-amd64.tar.gz
+    $ tar --no-same-owner -xf ubuntu-base-20.04.1-base-amd64.tar.gz
 ```
 this prevents issues with file ownership when you extract it as root.
 
@@ -110,7 +110,7 @@ now you can use `./enter-chroot` to chroot into the ubuntu rootfs as regular use
 
 ## inside the rootfs
 
-the first thing you want to do is run `apt update` and then install some tools your need inside the chroot.
+the first thing you want to do is run `apt update` and then install some tools you need inside the chroot.
 
 good luck!
 
@@ -134,8 +134,23 @@ extr_init (void)
   same_permissions_option += we_are_root;
   same_owner_option += we_are_root;
 ```
-the config parser earlier sets same_owner_option to -1 if the option `--no-same-owner` is passed.
-so we want to patch this code that we_are_root is 0 rather than 1. we could do this in this very same file and compile gnu tar 1.30 from source, then replace the binary in /usr/bin. however that's too much effort and we don't know whether ubuntu has other stuff added to their tar version that might be needed somewhere.
+the command line agrument parser in tar.c earlier sets same_owner_option to -1 if the option `--no-same-owner` is passed.
+so we want to patch this code that we_are_root is 0 rather than 1. we could do this in this very same file and compile gnu tar 1.30 from source, then replace the binary in /usr/bin.
+
+the patch for that would look like:
+
+```diff
+ void
+ extr_init (void)
+ {
+-  we_are_root = geteuid () == ROOT_UID; 
++  we_are_root = 0;
+   same_permissions_option += we_are_root;
+   same_owner_option += we_are_root;
+```
+
+however recompiling it from source is imo too much effort for this scenario, we don't know whether ubuntu has other stuff added to their tar version that might be needed somewhere, and we would need to install packages for a compiler toolchain inside the rootfs, and therefore making it much less minimal.
+
 thus, we just patch the existing binary.
 
 - let's disassemble the binary and look for the geteuid() call:
@@ -150,10 +165,10 @@ thus, we just patch the existing binary.
    192f1:       88 05 29 4e 05 00       mov    %al,0x54e29(%rip)        # 6e120 <stderr@@GLIBC_2.2.5+0x340>
 ```
 the stderr stuff is misleading, this is just an offset into the .data segment.
-what we can do to patch this is to replace the test "is eax (funtion return value) 0 ? if so, put 1 into al, else 0" with "put zero into al".
-so we need to find the opcode sequence to do this. xor eax, eax is known to put 0 into eax and using very few opcodes to do so.
+what we can do to patch this is to replace the test `is eax 0 ? if so, put 1 into al, else 0` with `put zero into al`. (eax is the return value register which contains the result of geteuid()).
+so we need to find the hexadecimal opcode byte sequence to do this. `xor eax, eax` is known to put 0 into eax and using very few opcodes to do so.
 
-- let's write a tiny asm file to see what hexadecimal values for the opcodes are generated.
+- let's write a tiny asm file to get the hexadecimal values for the opcode.
 
 xor.s:
 ```asm
@@ -171,8 +186,8 @@ foo:
 0000000000000000 <foo>:
    0:   31 c0                   xor    %eax,%eax
 ```
-ok, so xor eax, eax is 31c0. so we need to look for e8d60effff85c00f94c0 in the binary and replace it with e8d60effff31c0909090. for the search we include the e8d60effff prefix of the seteuid() call so we find the right spot in the binary. 85c0 is replaced with 31c0 and the remaining three bytes overwritten with 0x90 which means "nop".
+ok, so `xor eax, eax` is `31c0`. means we need to look for `e8d60effff85c00f94c0` in the binary and replace it with `e8d60effff31c0909090`. for the search we include the `e8d60effff` prefix of the `seteuid()` call so we find the right spot in the binary. `85c0` is replaced with `31c0` and the remaining three bytes overwritten with `0x90` which means "nop".
 
-- open /usr/bin/tar with hexedit , search for e8d60effff85c00f94c0 and then overwrite the 85c00f94c0 sequence with 31c0909090, and save (F2).
+- open `/usr/bin/tar` with `hexedit`, search for `e8d60effff85c00f94c0` and then overwrite the `85c00f94c0` sequence with `31c0909090`, and save (F2).
 
 done, finally GNU tar behaves as it should.
