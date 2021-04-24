@@ -114,6 +114,14 @@ the first thing you want to do is run `apt update` and then install some tools y
 
 good luck!
 
+## update: working around several dpkg-related chown attempts
+
+while using apt for smaller things works just fine with the above mentioned tweaks, there are cases when
+some dpkg triggers try to run additional programs that run chown-related functionality and fail with
+EINVAL. for this purpose i created a small program, called [idfake](https://github.com/rofl0r/debuglib/blob/master/examples/idfake.c) ([here](http://ftp.barfooze.de/pub/sabotage/bin/idfake_x86_64.xz)'s a static linked x86_64 binary for your convenience).
+the program uses ptrace to hook syscalls to chown-related functionality and makes them appear to succeed.
+if running plain `apt` fails, just run `idfake apt install whatever`.
+
 ## addendum: making gnu tar less annoying
 
 gnu tar has the idiotic property to try to chown extracted files to the user id that's stored in them if run as root.
