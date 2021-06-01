@@ -118,7 +118,7 @@ good luck!
 
 while using apt for smaller things works just fine with the above mentioned tweaks, there are cases when
 some dpkg triggers try to run additional programs that run chown-related functionality and fail with
-EINVAL. for this purpose i created a small program, called [idfake](https://github.com/rofl0r/debuglib/blob/master/examples/idfake.c) ([here](http://ftp.barfooze.de/pub/sabotage/bin/idfake_x86_64.xz)'s a static linked x86_64 binary for your convenience).
+EPERM. for this purpose i created a small program, called [idfake](https://github.com/rofl0r/debuglib/blob/master/examples/idfake.c) ([here](http://ftp.barfooze.de/pub/sabotage/bin/idfake_x86_64.xz)'s a static linked x86_64 binary for your convenience).
 the program uses ptrace to hook syscalls to chown-related functionality and makes them appear to succeed.
 if running plain `apt` fails, just run `idfake apt install whatever`.
 
