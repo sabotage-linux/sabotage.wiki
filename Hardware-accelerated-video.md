@@ -4,7 +4,6 @@ Install linux-firmware(-git) and see [[Radeon|Radeon]] for detailed instructions
 
 Nouveau users will usually need to extract firmware blob from NVidia binary.  
 See <https://nouveau.freedesktop.org/VideoAcceleration.html> for instructions.  
-Some cards need firmware from linux-firmware as well, see [here](https://wiki.gentoo.org/wiki/Nouveau#Firmware).  
 
 For Intel, separate drivers needs to be built, these are not packaged yet.  
 Some Intel GPUs require additional firmware, some don't.  
@@ -32,6 +31,10 @@ you can run ```vainfo``` which will display your driver and supported profiles.
 Play video with acceleration:
 ```
 mpv -vo vaapi --hwdec=vaapi file.mkv
+```
+or
+```
+mpv -vo gpu --hwdec=vaapi file.mkv
 ```
 MPEG-4 acceleration is disabled by default. It can be enabled with envvar:
 ```
