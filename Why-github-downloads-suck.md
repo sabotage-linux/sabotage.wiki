@@ -29,3 +29,7 @@ HTTPS is a nice feature to have *additionally* to regular HTTP downloads.
 HTTPS only though is an unnecessary restriction and makes it impossible to download with older clients
 or embedded devices (think NAS, routers, home-theater boxes etc) which typically ship busybox wget which doesn't implement support for HTTPS.
 Additionally, HTTPS downloads are slower due to crypto overhead, and in case of high packet loss, it's almost impossible to establish a TLS connection to begin with.
+
+### Unstable urls
+As [history has shown](https://github.com/github/feedback/discussions/8149), *Microsoft Github* may change their URL naming scheme at any point, so your download is no longer
+available at the same URL (if at all).
