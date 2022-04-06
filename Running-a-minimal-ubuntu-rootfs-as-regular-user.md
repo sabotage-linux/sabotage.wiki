@@ -16,6 +16,7 @@ sometimes it's convenient to run a specific piece of software that's either only
     $ mkdir root
     $ cd root
     $ tar xf ubuntu-base-20.04.1-base-amd64.tar.gz
+    $ cd ..
 ```
 
 if your tar is from GNU coreutils, use instead:
@@ -32,17 +33,28 @@ this prevents issues with file ownership when you extract it as root.
 ```
 where username is your username.
 
-- edit inside root/ the file /etc/passwd and remove the last line containing the user _apt:
-
-```
-    $ nano root/etc/passwd
-```
-
 - fill inside root/ the file /etc/resolv.conf with a nameserver ip
 
 ```
     $ echo "nameserver 8.8.8.8" > root/etc/resolv.conf
 ```
+
+- create apt config that prevents it from doing anal checking of whether all chown-related syscalls REALLY worked
+
+```
+    $ cat << EOF > root/etc/apt/apt.conf.d/99-disable-sandbox
+    APT::Sandbox::User "root";
+    APT::Sandbox::Verify::IDs "0";
+    EOF
+```
+
+- likewise for dpkg:
+
+```
+    $ echo force-not-root >> root/etc/dpkg/dpkg.cfg
+```
+
+unfortunately, there's currently a [bug in dpkg](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1009069) preventing this configuration from working in all cases, so you still need the idfake tool mentioned later in this article.
 
 ## step 2: prepare tools to enter the chroot
 
@@ -118,7 +130,7 @@ good luck!
 
 while using apt for smaller things works just fine with the above mentioned tweaks, there are cases when
 some dpkg triggers try to run additional programs that run chown-related functionality and fail with
-EPERM. for this purpose i created a small program, called [idfake](https://github.com/rofl0r/debuglib/blob/master/examples/idfake.c) ([here](http://ftp.barfooze.de/pub/sabotage/bin/idfake_x86_64.xz)'s a static linked x86_64 binary for your convenience).
+EPERM. for this purpose i created a small program, called [idfake](https://github.com/rofl0r/debuglib/blob/master/examples/idfake.c) ([here](http://ftp.barfooze.de/pub/sabotage/bin/idfake_x86_64.xz)'s a static linked x86_64 binary for your convenience). there's also a [build for i386](http://ftp.barfooze.de/pub/sabotage/bin/idfake_i386.xz) which may be helpful if you try [this guide](https://sabotage-linux.neocities.org/blog/12/) for debian i386.
 the program uses ptrace to hook syscalls to chown-related functionality and makes them appear to succeed.
 if running plain `apt` fails, just run `idfake apt install whatever`.
 
