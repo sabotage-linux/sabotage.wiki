@@ -44,7 +44,10 @@ where username is your username.
 ```
     $ cat << EOF > root/etc/apt/apt.conf.d/99-disable-sandbox
     APT::Sandbox::User "root";
+    APT::Sandbox::Verify "0";
     APT::Sandbox::Verify::IDs "0";
+    APT::Sandbox::Verify::Groups "0";
+    APT::Sandbox::Verify::Regain "0";
     EOF
 ```
 
