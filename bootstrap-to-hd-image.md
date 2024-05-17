@@ -8,6 +8,9 @@ here's how to do it manually (this approach mounts the target hd image directly,
     export VDI=/tmp/sabotage.vdi
 
     dd if=/dev/zero of=$IMG bs=1 count=1 seek=8589M
+    
+    # these are interactive commands for fdisk, check its built-in help
+    # to understand what they do.
     /sbin/fdisk $IMG
         c
         n
