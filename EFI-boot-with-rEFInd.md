@@ -35,9 +35,11 @@
 ```
 - put like the following in refind.conf where /dev/nvme0n1p6 is the root device
 
+```
     menuentry "Sabotage" {
             loader  /vmlinuz
             options "root=/dev/nvme0n1p6 rw"
     }
+```
 
 - now boot to efi boot menu and select the options
