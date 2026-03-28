@@ -1,6 +1,6 @@
-installing sabotage on a hard disk is conceptually equivalent to what is described in [bootstrap-to-hd-image](bootstrap-to-hd-image)
+installing sabotage on a hard disk is conceptually equivalent to what is described in [bootstrap-to-hd-image](../bootstrap-to-hd-image)
 
-check out [squash-tool usage](squash-tool-usage) for a different approach to installing sabotage
+check out [squash-tool usage](../squash-tool-usage) for a different approach to installing sabotage
 
 you have to
 - create the partitions
@@ -15,7 +15,7 @@ or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old
 note that encryption of the root partition requires an initramfs with busybox and cryptsetup installed, and usage of the cryptdevice parameter (parameter on the kernel command line, which is passed to the initramfs)
 https://wiki.archlinux.org/index.php/Dm-crypt/System_configuration#cryptdevice <br>
 take a look at KEEP/squash-tool (mkinitramfs function) for how to create such an initramfs. <br>
-related: [encrypted-filesystems](encrypted-filesystems)
+related: [encrypted-filesystems](../encrypted-filesystems)
 
 ## Run-down for MBR installation
 - use fdisk to create a 100 MB boot partition, followed by the root partition and optionally a swap partition and mark the boot partition as bootable
@@ -30,11 +30,12 @@ related: [encrypted-filesystems](encrypted-filesystems)
 
 ## Run-down for (u)EFI (64bit) installation
 Most systems use 64bit efi, exceptions are intel itanium and maybe some older apple hardware.
-Syslinux efi can only be built on a 64bit sabotage system.
+Syslinux efi can only be built on a 64bit x86_64 sabotage system.
 
-- you need to install the syslinux6 package
+- you need to install the `syslinux6` and `gptfdisk` package - the latter has the `gdisk` GPT partitioning program.
 - build your kernel
-- your first partition on your hard disk needs to be a fat32 (vfat) partition - this usage is authorised by microsoft without a license
+- the disk needs to be partitioned as a GPT disk. the first partition on your hard disk needs to be a fat32 (vfat) partition - this usage is authorised by microsoft without a license. size should be around 256MB. the type needs to be "EFI system partition" with code `ef00`. you probably also want a swap partition that's 1-2x the size of your physical RAM (efi code: `8200`) and a root partition for your system (efi code `8300` works for any linux data partition).
+- format the fat partition: `mkfs.vfat -F 32 /dev/sda1`
 - in the fat partition, create a /EFI/BOOT directory
 - copy the files menu.c32, libutil.c32, ldlinux.e64 and syslinux.efi from /lib/syslinux/efi64 to the /EFI/BOOT on the fat partition
 - create the file syslinux.cfg on the fat partition, example contents for a boot menu would be
@@ -60,6 +61,49 @@ Syslinux efi can only be built on a 64bit sabotage system.
 - this is just so one can boot MBR and efi syslinux with the same configuration, if you do not need this functionality, just put all the lines in /EFI/BOOT/syslinux.cfg without the include
 
 - you will now need to run the command ```syslinux -i $dev``` where $dev is your installation's boot (vfat) partition's device identifier (e.g. /dev/sda1)
+
+## making a GPT disk bootable in both BIOS and EFI computers
+
+apart from doing the above steps for an (U)EFI installation, the following is necessary so a GPT-partitioned disk can also be booted by computers supporting only legacy BIOS boot.
+
+combining the above with these instructions is probably the optimal setup as you can put the so-prepared disk into any
+PC and it should boot just fine.
+
+prerequisites: `syslinux6` and gdisk or sgdisk tool from `gptfdisk` package. note that if you don't need EFI, the instructions here work also with `syslinux6` built on an i386 host.
+
+since EFI requires a FAT boot partition anyway, we will use that partition to install syslinux' MBR boot loader.
+since MBR boot requires an active partition, we will use gdisk to set the required flag.
+
+run `gdisk /dev/sda`, then type `x` for "extra functionality (experts only)", then `a` "set attributes", when asked pick the partition number which is probably 1, and when asked for which bit to enable, type `2` ("legacy BIOS bootable") and save your changes by typing `w`.
+
+if you want to automate the steps, you can also use `sgdisk` from the same package like this: `sgdisk -A 1:set:2 /dev/sda` where 1 is the partition number.
+
+now mount the partition and copy `ldlinux.sys` from `/lib/syslinux/bios/` to its root directory.
+that's the main binary doing all the heavy lifting, for a direct boot to kernel without menu nothing else is required.
+
+you can also optionally `mkdir syslinux ; cp -a /lib/syslinux/bios/* syslinux/` if you want to use any advanced features such as a boot menu.
+like in the EFI install above, you also need a `syslinux.cfg` in the root directory, use the above template or something minimal like this:
+
+```
+DEFAULT linux
+LABEL linux
+ SAY now booting linux
+ KERNEL boot/vmlinuz
+ APPEND rw root=/dev/sda3 initrd=boot/initrd.img rootwait mitigations=off
+```
+
+next we install a gpt-compatible boot sector to the protective MBR of the GPT disk:
+`dd if=/lib/syslinux/bios/gptmbr.bin of=/dev/sda bs=440 count=1 conv=notrunc`
+
+the last missing step is to run `extlinux -i /mnt/fatpart` **on the directory where the partition is still mounted**.
+this writes the FAT partition boot sector with some required info to boot. `syslinux` could also be used, however its usage is more complicated and requires an external `mcopy` binary from the `mtools` package.
+so just do it with extlinux.
+
+useful links that helped figuring out the above:
+
+https://wiki.archlinux.org/title/Syslinux
+
+https://www.lightofdawn.org/blog/?viewDetailed=00024
 
 ## installation on USB media
 when the kernel tries to open the rootfs, USB drivers may not be loaded yet.
