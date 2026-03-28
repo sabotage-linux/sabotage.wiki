@@ -2,15 +2,17 @@ aboriginal is a great start platform for building sabotage, because it comes as 
 currently the only major missing arch is microblaze.
 it has support for arm4-6, mips, ppc, sh4, sparc, and of course x86 and amd64.
 
-since sabotage includes hundreds of packages, that are mostly not designed for cross-compilation, qemu + aboriginal (or similar projects) is the only viable way to bootstrap sabotage when not building for the same archictecture your host OS runs on.
+since sabotage includes hundreds of packages, that are mostly not designed for cross-compilation, qemu + aboriginal (or similar projects) <strike>is the only viable way to bootstrap sabotage when not building for the same archictecture your host OS runs on.</strike>
+sabotage's core system can now be easily cross-compiled with a musl-cross-make toolchain. refer to README.md for instructions. however, landley's aboriginal images and scripts are still practical to boot sabotage images instead or for building some of the more difficult packages that can't be cross-compiled.
 
 ## setting up sabotage
 
 git clone sabotage
 
-cd into it, run utils/build-butch.sh and use the resulting butch binary like this
+cd into it, run <strike>utils/build-butch.sh and use the resulting butch binary like this</strike>
+butch is now a shell-script and can be run directly from the git checkout in KEEP/bin/.
 
-    butch prefetch stage0 stage1 world
+    butch download stage0 stage1 whatever-else-you-need
 
 that' ll download all source tarballs.
 
@@ -91,7 +93,7 @@ put this into prepare-sabotage-workspace-img:
     fi
     
     sabodir="$1"
-    sabogit=git://github.com/rofl0r/sabotage
+    sabogit=https://github.com/rofl0r/sabotage
     
     echo "assert that mnt/ in the current dir is loopmounted to the aboriginal work hd image"
     echo "sleeping 3 seconds, press ctrl-c now if this isnt the case"
@@ -117,7 +119,10 @@ now you can launch aboriginal using CPUS=1-3 ./dev-environment.sh
 
 ## bootstrapping butch for the target arch
 
-bootstrapping from aboriginal is a little bit tricky because it uses uclibc, which in turn lacks posix_spawn(), required by butch.
+<strike>bootstrapping from aboriginal is a little bit tricky because it uses uclibc, which in turn lacks posix_spawn(), required by butch.</strike>
+just use butch from KEEP/bin as it's now a portable shell script
+
+old instructions left here as a historical curiosity.
 
 you have 2 options to bootstrap butch (butch/musl tarballs are located in sabotage/tarballs if you followed the above steps):
 
@@ -142,6 +147,7 @@ b)
 then (inside qemu) put BUTCH_BIN=/path/to/butch.binary into your stage0 config.
 
 from here on, you can continue as usual.
+
 
 ## Misc
 
