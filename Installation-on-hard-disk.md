@@ -1,6 +1,6 @@
-installing sabotage on a hard disk is conceptually equivalent to what is described in [bootstrap-to-hd-image](..//bootstrap-to-hd-image)
+installing sabotage on a hard disk is conceptually equivalent to what is described in [bootstrap-to-hd-image](../wiki/bootstrap-to-hd-image)
 
-check out [squash-tool usage](..//squash-tool-usage) for a different approach to installing sabotage
+check out [squash-tool usage](../wiki/squash-tool-usage) for a different approach to installing sabotage
 
 you have to
 - create the partitions
@@ -15,7 +15,7 @@ or by booting the PC with the HD using an existing live CD/pendrive (e.g. an old
 note that encryption of the root partition requires an initramfs with busybox and cryptsetup installed, and usage of the cryptdevice parameter (parameter on the kernel command line, which is passed to the initramfs)
 https://wiki.archlinux.org/index.php/Dm-crypt/System_configuration#cryptdevice <br>
 take a look at KEEP/squash-tool (mkinitramfs function) for how to create such an initramfs. <br>
-related: [encrypted-filesystems](..//encrypted-filesystems)
+related: [encrypted-filesystems](../wiki/encrypted-filesystems)
 
 ## Run-down for MBR installation
 - use fdisk to create a 100 MB boot partition, followed by the root partition and optionally a swap partition and mark the boot partition as bootable
