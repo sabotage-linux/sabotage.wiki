@@ -81,7 +81,8 @@ if you want to automate the steps, you can also use `sgdisk` from the same packa
 now mount the partition and copy `ldlinux.sys` from `/lib/syslinux/bios/` to its root directory.
 that's the main binary doing all the heavy lifting, for a direct boot to kernel without menu nothing else is required.
 
-you can also optionally `mkdir syslinux ; cp -a /lib/syslinux/bios/* syslinux/` if you want to use any advanced features such as a boot menu.
+you can also optionally `cp -a /lib/syslinux/bios/*.c32 .` if you want to use any advanced features such as a boot menu. at least libutil.c32 needs to be in the root directory, but it's probably possible to use other "modules" such as menu.c32 using a pathname pointing to the EFI/BOOT directory. otoh these files are pretty tiny anyway, so having them twice shouldn't be a huge issue.
+
 like in the EFI install above, you also need a `syslinux.cfg` in the root directory, use the above template or something minimal like this:
 
 ```
